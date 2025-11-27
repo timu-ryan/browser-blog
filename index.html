@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Браузерный блог</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Браузерный блог</h1>
+    </header>
+
+    <main>
+      <div class="card">
+        <section id="list-view" class="view active" aria-live="polite">
+          <div class="toolbar">
+            <h2>Ваши записи</h2>
+            <button id="new-post" class="primary">Написать пост</button>
+          </div>
+          <div id="post-list" class="post-list" data-empty="Нет постов. Создайте первый!"></div>
+          <template id="post-template">
+            <article class="post-card">
+              <h3 class="post-title"></h3>
+              <div class="dates">
+                <span data-field="created"></span>
+                <span data-field="updated"></span>
+              </div>
+              <div class="card-actions">
+                <button class="secondary" data-action="view">Открыть</button>
+                <button data-action="edit">Редактировать</button>
+                <button class="danger" data-action="delete">Удалить</button>
+              </div>
+            </article>
+          </template>
+        </section>
+
+        <section id="form-view" class="view" aria-live="polite">
+          <div class="toolbar">
+            <h2 id="form-title">Новая запись</h2>
+          </div>
+          <form id="post-form">
+            <input type="hidden" id="post-id" />
+            <label>
+              Заголовок
+              <input id="title-input" name="title" placeholder="Например: Планы на выходные" required />
+            </label>
+            <label>
+              Текст
+              <textarea id="content-input" name="content" placeholder="Просто текст, никакой разметки" required></textarea>
+            </label>
+            <div class="actions">
+              <button type="button" id="cancel-form" class="secondary">Отмена</button>
+              <button type="submit" class="primary">Сохранить</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="detail-view" class="view" aria-live="polite">
+          <div class="toolbar">
+            <button id="back-to-list" class="secondary">← К списку</button>
+            <div class="card-actions">
+              <button id="edit-current" class="primary">Редактировать</button>
+              <button id="delete-current" class="danger">Удалить</button>
+            </div>
+          </div>
+          <div class="detail">
+            <h2 id="detail-title"></h2>
+            <div class="dates" id="detail-dates"></div>
+            <p id="detail-content"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="delete-dialog" class="dialog-backdrop" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-message">
+        <h3 id="delete-dialog-title">Удалить пост?</h3>
+        <p id="delete-dialog-message"></p>
+        <div class="dialog-actions">
+          <button id="delete-dialog-cancel" class="secondary">Отмена</button>
+          <button id="delete-dialog-confirm" class="danger">Удалить</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>Данные хранятся только в этом браузере.<br/>© Гафаров Тимур</footer>
+    
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
